@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% load detail_tag %}
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+{% block content %}
+<main>
+    <section class="product-detail">
+        <div class="container">
+            <div class="product-detail__wrapper">
+                {% for photo in product.get_all_photo.all %}
+                <div class="product-detail__image-block">
+                    <img src="{{ photo.image.url }}" alt="Clay Pot" class="product-detail__image">
+                </div>
+                {% endfor %}
+                <div class="product-detail__info">
+                    <h1 class="product-detail__title">{{ product.name }}</h1>
+                    <p class="product-detail__price">Price: {{ product.price }}</p>
+                    <p class="product-detail__desc">
+                        {{ product.description }}
+                    </p>
+
+                    <p class="product-detail__meta">Size: {{ product.size }}</p>
+                    <p class="product-detail__meta">Color: {{ product.color }}</p>
+
+                    <div class="product-detail__buttons">
+                        <a href="{% url 'to_cart' product.pk 'add' %}" class="product-btn add-cart"><i class="bi bi-bag"></i> Add to Cart</a>
+                        {% if request.user.is_authenticated %}
+                        {% check_favorite request.user product.pk as status_favorite %}
+                        {% if status_favorite %}
+                        <a href="{% url 'favorite_active' product.pk %}" class="text-danger">
+                            <i class="bi bi-heart-fill"></i>
+                        </a>
+                        {% else %}
+                        <a href="{% url 'favorite_active' product.pk %}" class="text-danger">
+                            <i class="bi bi-heart"></i>
+                        </a>
+                        {% endif %}
+                        {% endif %}
+                    </div>
+
+
+                    <h4 class="form-title">Leave a Comment</h4>
+                    {% if request.user.is_authenticated %}
+                    <form class="comment-form" action="" method="post">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <button type="submit">Post Comment</button>
+                    </form>
+                    {% else %}
+                    <h5 class="text-center text-danger m-3">
+                        Комментарии могут оставлять только зарегистрированные пользователи
+                    </h5>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-comments">
+        <div class="container">
+            <h3 class="section-title af2">Comments</h3>
+
+            <!-- Список комментариев -->
+            <div class="comments-list">
+                {% for comment in comments %}
+                <div class="comment-item">
+                     <div class="card-header d-flex justify-content-between">
+                        {{ comment.author }}
+
+                        {% if comment.author == request.user or request.user.is_superuser %}
+                        <a href="{% url 'delete_comment_active' comment.pk %}">
+                            <i class="bi bi-trash text-danger"></i>
+                        </a>
+                        {% endif %}
+                    <div class="card-body">
+                        <figure>
+                            <blockquote class="blockquote">
+                                <p>{{ comment.content }}</p>
+                            </blockquote>
+                            <figcaption class="blockquote-footer">
+                                {{ comment.created_comment }}
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %}

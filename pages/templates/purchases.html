@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+{% block content %}
+<main class=" shop">
+    <div class="container">
+        <h2 class="section-title af1">My Purchases</h2>
+        <div class="shop__cards">
+            <div class="product">
+                <img src="images/product1.png" alt="Product 1" style="width: 100%; height: auto;">
+                <div style="padding: 20px;">
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">Crystal Sphere</h3>
+                    <p style="margin-bottom: 5px;">Purchased: Aug 1, 2025</p>
+                    <p style="margin-bottom: 10px;">Price: $45</p>
+                </div>
+            </div>
+
+            <div class="product">
+                <img src="images/product2.png" alt="Product 2" style="width: 100%; height: auto;">
+                <div style="padding: 20px;">
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">Bamboo Wind Chime</h3>
+                    <p style="margin-bottom: 5px;">Purchased: July 28, 2025</p>
+                    <p style="margin-bottom: 10px;">Price: $30</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock content %}

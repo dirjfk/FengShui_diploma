@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+{% block content %}
+<main>
+    <section class="cart shop">
+        <div class="container">
+            <h3 class="section-title-na">Your Cart</h3>
+            <table class="cart-table">
+                <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Details</th>
+                    <th>Price</th>
+                    <th>Remove</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>
+                        <img src="images/p1.png" alt="Clay Pot" class="cart-image">
+                    </td>
+                    <td>
+                        <strong>Clay Pot "Midori"</strong><br>
+                        Size: Small<br>
+                        Color: Beige
+                    </td>
+                    <td>$15</td>
+                    <td><a href="#" class="icon__link"><i class="bi bi-trash"></i></a></td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="images/p1.png" alt="Clay Pot" class="cart-image">
+                    </td>
+                    <td>
+                        <strong>Clay Pot "Midori"</strong><br>
+                        Size: Small<br>
+                        Color: Beige
+                    </td>
+                    <td>$15</td>
+                    <td><a href="#" class="icon__link"><i class="bi bi-trash"></i></a></td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="images/p1.png" alt="Clay Pot" class="cart-image">
+                    </td>
+                    <td>
+                        <strong>Clay Pot "Midori"</strong><br>
+                        Size: Small<br>
+                        Color: Beige
+                    </td>
+                    <td>$15</td>
+                    <td><a href="#" class="icon__link"><i class="bi bi-trash"></i></a></td>
+                </tr>
+                </tbody>
+            </table>
+            <div class="cart-total">
+                <p>Total: <strong>$15</strong></p>
+                <a href="checkout.html" class="card__buy">Checkout</a>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %}

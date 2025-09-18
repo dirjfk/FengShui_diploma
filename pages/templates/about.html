@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+{% block content %}
+<main>
+    <section class="about-page">
+        <div class="container">
+            <h1 class="section-title">О нас</h1>
+            <p class="about-intro">
+                Добро пожаловать в наш магазин Feng Shui! Мы создаем гармонию и уют в вашем доме с помощью тщательно подобранных товаров.
+            </p>
+
+            <div class="about-mission">
+                <h2>Наша миссия</h2>
+                <p>
+                    Мы стремимся предложить каждому клиенту уникальные товары, которые создают атмосферу комфорта, красоты и гармонии в доме.
+                </p>
+            </div>
+
+            <div class="about-history">
+                <h2>Наша история</h2>
+                <p>
+                    Магазин Feng Shui был основан в 2020 году с целью помочь людям создавать уютное пространство и гармонию вокруг себя.
+                </p>
+            </div>
+
+            <div class="about-team">
+                <h2>Наша команда</h2>
+                <div class="team-members">
+                    <div class="team-member">
+                        <img src="{% static 'images/team1.jpg' %}" alt="Сотрудник 1" class="team-img">
+                        <p>Сергей — Ctrl+C, Ctrl+V чемпион</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="{% static 'images/team2.jpg' %}" alt="Сотрудник 2" class="team-img">
+                        <p>Анна — кофе сильный, дедлайн слабый</p>
+                    </div>
+                    <div class="team-member">
+                        <img src="{% static 'images/team3.jpg' %}" alt="Сотрудник 3" class="team-img">
+                        <p>Егор — всем выгодам Диор</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %}

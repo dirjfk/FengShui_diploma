@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load detail_tag %}
+{% load static %}
+
+{% block title %}
+{{ title }}
+{% endblock title %}
+
+{% block content %}
+<main>
+    <section class="favorites shop">
+        <div class="container">
+            <h3 class="section-title-na">Favorites</h3>
+            <div class="favorites-list">
+                <div class="favorite-item">
+                    <img src="{{ product.get_first_photo }}" alt="Clay Pot" class="favorite-image">
+                    <div class="favorite-info">
+                         {% for favorite in favorites %}
+                        <h2 class="favorite-title">{{ favourite.name }}</h2>
+                        <p class="favorite-details">Size: {{ favorite.size }} · Color: {{ favorite.color }}</p>
+                    </div>
+                    <div class="favorite-actions">
+                        <a href="{% url 'to_cart' product.slug 'add' %}" class="favorite-btn add"><i class="bi bi-bag"></i> Add to Cart</a>
+                        <a href="{% url 'favorite_path' product.slug 'remove' %}" class="favorite-btn remove"><i class="bi bi-trash"></i></a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock content %}
